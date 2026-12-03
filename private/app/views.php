@@ -16,6 +16,7 @@ function icon(string $name, int $size = 24): string
         'check' => '<path d="m5 12 5 5L20 7"/>',
         'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
         'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        'arrow' => '<path d="M4 12h15m-6-6 6 6-6 6"/>',
         'whatsapp' => '<path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.73-.85-2-.95-.27-.1-.47-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.3-.15-1.24-.46-2.36-1.46a8.9 8.9 0 0 1-1.63-2.03c-.17-.3-.02-.45.13-.6.13-.13.3-.34.44-.51.15-.17.2-.3.3-.49.1-.2.05-.37-.02-.52-.08-.15-.66-1.6-.91-2.19-.24-.57-.48-.5-.66-.51h-.56c-.2 0-.51.07-.78.37-.27.29-1.03 1.01-1.03 2.46s1.05 2.85 1.2 3.04c.14.2 2.06 3.15 5 4.41.7.3 1.24.48 1.67.61.7.23 1.34.2 1.84.12.56-.09 1.73-.71 1.97-1.4.25-.69.25-1.28.17-1.4-.07-.12-.26-.2-.55-.34zM12 2a10 10 0 0 0-8.64 15.04L2 22l5.1-1.34A10 10 0 1 0 12 2zm0 18.3a8.3 8.3 0 0 1-4.23-1.16l-.3-.18-3.02.8.8-2.94-.2-.3A8.3 8.3 0 1 1 12 20.3z"/>',
     ];
     return '<svg class="icon" aria-hidden="true" width="' . $size . '" height="' . $size
@@ -57,10 +58,10 @@ function public_layout(string $title, string $description, callable $body, bool 
     <link rel="canonical" href="<?= e($canonical) ?>">
     <meta property="og:type" content="website"><meta property="og:title" content="<?= e($pageTitle) ?>">
     <meta property="og:description" content="<?= e($description) ?>"><meta property="og:url" content="<?= e($canonical) ?>">
-    <meta property="og:image" content="<?= e(base_url() . '/assets/hero.webp') ?>">
+    <meta property="og:image" content="<?= e(base_url() . '/assets/ocean.webp') ?>">
     <?php if ($noindex): ?><meta name="robots" content="noindex,nofollow"><?php endif; ?>
     <link rel="icon" href="/assets/afrilink.png" type="image/png">
-    <link rel="stylesheet" href="/assets/site.css?v=6">
+    <link rel="stylesheet" href="/assets/site.css?v=7">
     <?php if ($map): ?>
         <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
         <script defer src="/assets/leaflet/leaflet.js"></script>
@@ -81,26 +82,26 @@ function public_layout(string $title, string $description, callable $body, bool 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="utility"><div class="wrap utility-inner">
-    <span><?= icon('pin', 15) ?> Freetown, Sierra Leone</span>
-    <a href="<?= e(tel_url()) ?>"><?= icon('phone', 14) ?> <?= e(setting('phone')) ?></a>
-</div></div>
 <header class="site-header"><div class="wrap navigation">
     <?= brand() ?>
+    <?php if (setting('whatsapp') !== ''): ?>
+        <a class="header-chat" href="<?= e(whatsapp_url()) ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with Afrilink on WhatsApp"><?= icon('whatsapp', 22) ?></a>
+    <?php endif; ?>
     <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><?= icon('menu') ?></button>
     <nav id="site-nav" aria-label="Main navigation">
         <?php foreach (['/' => 'Home', '/services/' => 'Services', '/about/' => 'About', '/track/' => 'Track shipment', '/contact/' => 'Contact'] as $url => $name): ?>
             <a href="<?= e($url) ?>"<?= ($url === $path || ($url === '/services/' && str_starts_with($path, $url))) ? ' aria-current="page"' : '' ?>><?= e($name) ?></a>
         <?php endforeach; ?>
-        <a class="button compact" href="/quote/">Request a quote</a>
+        <a class="button compact" href="/quote/"<?= $path === '/quote/' ? ' aria-current="page"' : '' ?>>Request a quote <?= icon('arrow', 17) ?></a>
     </nav>
 </div></header>
 <main id="main"><?php $body(); ?></main>
 <footer class="site-footer">
     <div class="wrap footer-grid">
-        <div><?= brand() ?><p>Shipping and logistics from Freetown, Sierra Leone.</p></div>
+        <div><?= brand() ?><p>Shipping and logistics<br>from Freetown, Sierra Leone.</p></div>
         <div><h2>Explore</h2><a href="/services/">Services</a><a href="/about/">About Afrilink</a><a href="/service-area/">Service area</a><a href="/track/">Track shipment</a></div>
         <div><h2>Get in touch</h2><p><?= e(setting('office')) ?></p><a href="<?= e(tel_url()) ?>"><?= e(setting('phone')) ?></a><a href="mailto:<?= e(setting('email')) ?>"><?= e(setting('email')) ?></a>
+            <?php if (setting('whatsapp') !== ''): ?><a href="<?= e(whatsapp_url()) ?>" target="_blank" rel="noopener noreferrer"><?= icon('whatsapp', 18) ?> Chat on WhatsApp</a><?php endif; ?>
             <?php foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn'] as $key => $name): ?>
                 <?php if (setting($key) !== ''): ?><a href="<?= e(setting($key)) ?>" rel="noopener noreferrer"><?= e($name) ?></a><?php endif; ?>
             <?php endforeach; ?>
@@ -113,7 +114,6 @@ function public_layout(string $title, string $description, callable $body, bool 
         <a href="/admin/">Staff sign-in</a>
     </span></div>
 </footer>
-<?php if (setting('whatsapp') !== ''): ?><a class="whatsapp" href="<?= e(whatsapp_url()) ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with Afrilink on WhatsApp"><?= icon('whatsapp', 29) ?></a><?php endif; ?>
 </body></html>
 <?php
 }
@@ -145,16 +145,18 @@ function services(): array
     ];
 }
 
-function service_cards(): void
+function service_list(): void
 {
-    ?><div class="service-grid">
-    <?php foreach (services() as $slug => [$title, $icon, $photo, $alt, $summary]): ?>
-        <a class="service-card" href="/services/<?= e($slug) ?>/">
-            <img src="/assets/<?= e($photo) ?>.webp" loading="lazy" width="400" height="245" alt="<?= e($alt) ?>">
-            <div class="service-copy"><span class="service-icon"><?= icon($icon, 24) ?></span><h3><?= e($title) ?></h3><p><?= e($summary) ?></p><span class="text-link">Explore service</span></div>
-        </a>
+    ?><ul class="service-list">
+    <?php foreach (services() as $slug => [$title, $icon, , , $summary]): ?>
+        <li><a href="/services/<?= e($slug) ?>/">
+            <span class="service-icon"><?= icon($icon, 24) ?></span>
+            <span class="service-name"><?= e($title) ?></span>
+            <span class="service-summary"><?= e($summary) ?></span>
+            <?= icon('arrow', 22) ?>
+        </a></li>
     <?php endforeach; ?>
-    </div><?php
+    </ul><?php
 }
 
 function tracking_form(string $number = ''): void
@@ -163,7 +165,7 @@ function tracking_form(string $number = ''): void
     <form class="tracking-form" method="post" action="/track/" data-loading>
         <?= csrf_field(), anti_spam() ?>
         <div class="track-fields">
-            <label for="tracking-number">Tracking number<input id="tracking-number" name="tracking_number" value="<?= e($number) ?>" placeholder="Enter your tracking number" maxlength="96" autocomplete="off" spellcheck="false" required></label>
+            <label for="tracking-number">Tracking number<input id="tracking-number" name="tracking_number" value="<?= e($number) ?>" maxlength="96" autocomplete="off" spellcheck="false" required></label>
             <button class="button" type="submit" data-loading-label="Checking shipment"><?= icon('search', 19) ?> Track shipment</button>
         </div>
     </form>
@@ -173,8 +175,11 @@ function tracking_form(string $number = ''): void
 function page_hero(string $tag, string $title, string $description, string $image = 'ocean'): void
 {
     ?>
-    <section class="page-hero"><img src="/assets/<?= e($image) ?>.webp" alt="" width="1250" height="650" fetchpriority="high"><div class="wrap">
-        <p class="eyebrow"><?= e($tag) ?></p><h1><?= e($title) ?></h1><p><?= e($description) ?></p>
+    <section class="page-hero"><div class="wrap page-hero-grid">
+        <div><p class="eyebrow accent"><?= e($tag) ?></p><h1><?= e($title) ?></h1>
+            <?php if ($description !== ''): ?><p class="hero-description"><?= e($description) ?></p><?php endif; ?>
+        </div>
+        <img src="/assets/<?= e($image) ?>.webp" alt="" width="1250" height="833" fetchpriority="high">
     </div></section>
     <?php
 }
@@ -183,27 +188,27 @@ function home_page(): void
 {
     public_layout('Home', 'Air freight, container shipping, trucking and warehousing from Freetown, Sierra Leone. Track a shipment or request a quote.', static function (): void {
         ?>
-<section class="home-hero">
-    <picture><source media="(max-width: 680px)" srcset="/assets/hero-small.webp"><img src="/assets/hero.webp" width="1700" height="1030" alt="" fetchpriority="high"></picture>
-    <div class="wrap hero-inner">
+<section class="wrap home-hero" aria-labelledby="home-title">
+    <div class="hero-copy">
         <p class="eyebrow"><?= icon('pin', 17) ?> Freetown, Sierra Leone</p>
-        <h1>From Freetown<br>to the world<span>.</span></h1>
-        <p class="hero-description">Air freight, container shipping, trucking and warehousing. Coordinate your cargo with the Afrilink team.</p>
-        <div class="actions"><a class="button" href="/quote/">Request a quote</a><a class="button ghost" href="/services/">Explore our services</a></div>
+        <h1 id="home-title">From Freetown<br> <em>to the world.</em></h1>
+        <p class="hero-description">Air freight, container shipping, trucking and warehousing from a team based in Sierra Leone.</p>
+        <div class="actions"><a class="button" href="/quote/">Request a quote <?= icon('arrow', 18) ?></a><a class="text-link" href="/services/">Explore services</a></div>
     </div>
-</section>
-<div class="wrap tracking-dock">
     <section class="tracking-panel" aria-labelledby="track-home">
-        <div class="tracking-title"><span class="track-icon"><?= icon('box', 26) ?></span><div><h2 id="track-home">Track a shipment</h2><p>Check your latest shipment update.</p></div></div>
+        <h2 id="track-home"><?= icon('box', 23) ?> Track a shipment</h2>
         <?php if (installed()): tracking_form(); else: ?><a class="button" href="/track/">Open shipment tracking</a><?php endif; ?>
     </section>
-</div>
-<section class="section wrap" id="services">
-    <div class="section-heading"><div><p class="eyebrow accent">Shipping services</p><h2>How we move your cargo</h2></div><a class="text-link" href="/services/">View all services</a></div>
-    <?php service_cards(); ?>
+    <div class="home-photo"><img src="/assets/ocean.webp" width="1250" height="833" alt="Aerial view of containers arranged in rows at a freight terminal" fetchpriority="high"></div>
+</section>
+<section class="service-band" id="services" aria-labelledby="services-home">
+    <div class="section wrap service-overview">
+        <div><p class="eyebrow accent">Shipping services</p><h2 id="services-home">How we move your cargo</h2><a class="text-link" href="/services/">View all services</a></div>
+        <?php service_list(); ?>
+    </div>
 </section>
 <section class="about-band"><div class="wrap about-grid">
-    <img src="/assets/ocean.webp" width="620" height="400" alt="Rows of cargo containers at a terminal" loading="lazy">
+    <img src="/assets/terminal.webp" width="1250" height="833" alt="Trailers parked alongside a logistics facility" loading="lazy">
     <div>
         <p class="eyebrow accent">About Afrilink</p><h2>Local knowledge.<br>International reach.</h2>
         <p>Based in Freetown, Afrilink connects Sierra Leone with global markets through air and sea freight, road transport and warehousing.</p>
@@ -246,7 +251,7 @@ function services_page(?string $slug = null): void
     if ($slug === null) {
         public_layout('Services', 'Explore air freight, container shipping, trucking and warehousing from Afrilink Global Logistics.', static function (): void {
             page_hero('Our services', 'Freight and logistics services', 'Explore transport and storage options for your cargo.');
-            ?><section class="section wrap"><?php service_cards(); ?></section><?php
+            ?><section class="section wrap narrow" aria-label="Shipping services"><?php service_list(); ?></section><?php
         });
         return;
     }
