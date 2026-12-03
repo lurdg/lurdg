@@ -1,7 +1,7 @@
-# SIMBA DOVE GLOBAL LOGISTICS 1.0.7
+# SIMBA DOVE GLOBAL LOGISTICS 1.0.8
 
-For existing 1.0.5/1.0.6 sites use [the small update](simbadove-update-1.0.7.zip) and [its installation guide](simbadove-update-1.0.7-guide.md).
+Existing 1.0.7 installations: [Download the small update](simbadove-update-1.0.8.zip) and follow [the update guide](simbadove-update-1.0.8-guide.md). No database migration or credentials changes.
 
-Buttons are styled and grouped. Public tracking displays approved sender/receiver names and postal addresses, shipment type, weight and package count. Dedicated phone/email fields and internal information remain private. No database migration or config changes.
+Adds a continuous red pulse on the newest public history event (reduced-motion supported) and generates 12 uppercase alphanumeric references for new shipments. Existing/imported references, links and QR codes are preserved.
 
-[simbadove-global-logistics.zip](simbadove-global-logistics.zip) is the complete source for fresh installations; follow the installation guide inside it. Do not overwrite production configuration with a fresh installation.
+[Full source ZIP](simbadove-global-logistics.zip) is for fresh installations; follow INSTALLATION.md inside. Never overwrite production configuration with fresh-install files.
