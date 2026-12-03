@@ -61,7 +61,7 @@ function public_layout(string $title, string $description, callable $body, bool 
     <meta property="og:image" content="<?= e(base_url() . '/assets/ocean.webp') ?>">
     <?php if ($noindex): ?><meta name="robots" content="noindex,nofollow"><?php endif; ?>
     <link rel="icon" href="/assets/afrilink.png" type="image/png">
-    <link rel="stylesheet" href="/assets/site.css?v=8">
+    <link rel="stylesheet" href="/assets/site.css?v=9">
     <?php if ($map): ?>
         <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
         <script defer src="/assets/leaflet/leaflet.js"></script>
