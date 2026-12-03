@@ -12,4 +12,4 @@ The Afrilink logo was retrieved from the existing Afrilink Global Logistics site
 | Road freight | https://images.unsplash.com/photo-1601584115197-04ecc0da31d7 |
 | Warehouse | https://images.unsplash.com/photo-1587293852726-70cdb56c2866 |
 
-Stock images are distributed under the [Unsplash License](https://unsplash.com/license). The Inter, Instrument Serif, and Barlow Condensed fonts include their SIL Open Font License texts in the assets directory. Leaflet 1.9.4 includes its BSD license. Map tiles carry OpenStreetMap contributor attribution. PHPMailer 7.2.0 includes its license in the private vendor directory.
+Stock images are distributed under the [Unsplash License](https://unsplash.com/license). Poppins is self-hosted with its SIL Open Font License in the assets directory, alongside the licenses for the legacy Inter and Barlow Condensed assets. Leaflet 1.9.4 includes its BSD license. Map tiles carry OpenStreetMap contributor attribution. PHPMailer 7.2.0 includes its license in the private vendor directory.
